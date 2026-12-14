@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N = 5、L = 0、L = 1、L = N−1 都可取。N = 4 和 L = N 被两个前提分别排除。原复核报告拟定的 L ≥ 2 是子域，冻结版覆盖更广。",
+      "clause": "parameter-domain",
+      "conclusion": "Lean 的两个分支与冻结 README 的参数域一致。相邻三、五循环各有单独写明的下界，第 23 页的平衡条件属于另一猜想。若仅用正索引对称群，冻结版的 L = 0 是明确增加的边界。",
+      "definitions": "L 是零的个数，N 是总词长，N−L 是一的个数。t = N−L−1 在指定域中与自然数减法 N−(L+1) 一致。",
+      "dependencies": "第 23、55 页的窗口范围、第 74 页的分段起点及自然数加法和顺序。",
+      "hypotheses": "第 23、55 页的生成元定义给出 n > k。第 74 页四循环分段从 t = 0 起。冻结 README 以平凡群 S₀ 解释空零块。",
+      "nonvacuity": "L = 2、N = 7 满足两项前提且两种字母都至少出现两次。该反例也处于原复核报告拟定的子域。",
+      "quantifiers": "两个析取分支各对 L、N 全称量化，同受 4 < N 与 L + 1 ≤ N 两个前提约束。两个连续蕴含等价于以合取作为前提。",
+      "scope_and_credit": "README 第 5 行首句与 Target 第 37 行逐字对应，同一量词和前提在第 39 行重现。README 第 42 行说明 S₀ 约定。 https://arxiv.org/pdf/2603.22195v1#page=23 https://arxiv.org/pdf/2603.22195v1#page=55 https://arxiv.org/pdf/2603.22195v1#page=74",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 L = 0 时稳定子群为整个 S_N，轨道有一个顶点。L = 1 时零的位置唯一确定顶点。",
+      "clause": "vertices",
+      "conclusion": "右陪集到二元词轨道的映射是双射。由 H g 到 H g s 的边对应把窗口置换作用于当前词。",
+      "definitions": "false 代表零。长度为 N 且 false 的出现次数为 L 等价于具有 L 个零和 N−L 个一的二元词。以位置右作用取轨道，中心词的稳定子群分别排列两个块，正是 S_L × S_{N−L}。",
+      "dependencies": "使用 List.length、List.count 与排列群的轨道及稳定子群描述。",
+      "hypotheses": "在这个右作用下，两个排列 g、g′ 得到同一词，当且仅当 g(g′)⁻¹ 稳定中心词，即两者属于同一右陪集。",
+      "nonvacuity": "每组合法参数都有中心顶点。在 L = 2、N = 7 时任选两个位置放零，得到 21 个顶点。",
+      "quantifiers": "对任意 L、N 和布尔列表 word 检验顶点关系。后续最大值只取通过此检验的端点。",
+      "scope_and_credit": "README 第 5 行第二句与 Target 第 4 至 5 行逐字命中。顶点描述来自 Chervov 等第 74 页，右陪集作用来自第 122 页定义 3。 https://arxiv.org/pdf/2603.22195v1#page=74 https://arxiv.org/pdf/2603.22195v1#page=122",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "L = 0 时首段为空。L = N−1 时尾段为单个 true。",
+      "clause": "distinguished-word",
+      "conclusion": "构造出的词总是合法顶点，可作为偏心距分支的起点，也在直径分支的起点量词内。",
+      "definitions": "先拼接 L 个 false，再拼接 N−L 个 true，得到论文的中心词 0^L1^(N−L)。",
+      "dependencies": "List.replicate、列表连接和自然数减法。",
+      "hypotheses": "L + 1 ≤ N 保证 L ≤ N，故列表长度 L + (N−L) 等于 N。第二段只含 true，所以全词有 L 个 false。",
+      "nonvacuity": "L = 2、N = 7 时指定中心词为 0011111。",
+      "quantifiers": "每组合法 L、N 有一个指定中心词，起点随参数变化，构造规则对所有参数相同。",
+      "scope_and_credit": "README 第 5 行末句与 Target 第 7 至 8 行逐字命中。中心由论文第 74 页指定。 https://arxiv.org/pdf/2603.22195v1#page=74",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i = 0 或 i = N−4 均可取。四个字母相同的窗口会产生自环，对最短路长无影响。固定旋向的逆作用可经同窗三步实现。",
+      "clause": "directed-window",
+      "conclusion": "该关系逐步实现从 x 到 y 的有向边。每一步是位置置换，故保持词长及零数，结果仍是顶点。",
+      "definitions": "take i 保留前缀，drop i 后取 4 得窗口，drop (i + 4) 保留后缀。List.rotate 按左旋偏移计，长度四时偏移 1 给 bcda，偏移 3 给 dabc。",
+      "dependencies": "使用 List.take、List.drop、List.rotate、列表连接与源文连续四循环的非环绕定义。",
+      "hypotheses": "x 是合法顶点时，i + 4 ≤ x.length 等价于 0 ≤ i ≤ N−4。圆周外的窗口没有合格起点。",
+      "nonvacuity": "从 0011111 对起点 0 左旋一步得到 0110111，右旋一步得到 1001111。",
+      "quantifiers": "固定旋向参数后，一步成立当且仅当存在自然数 i，使 i + 4 ≤ x.length 并且 y 等于按该起点旋转后的词。",
+      "scope_and_credit": "README 第 7 至 11 行与 Target 第 11 至 13 行逐字命中。第 23、55 页给连续生成元，第 74 页的标题指定生成集不取逆闭包。 https://arxiv.org/pdf/2603.22195v1#page=23 https://arxiv.org/pdf/2603.22195v1#page=55 https://arxiv.org/pdf/2603.22195v1#page=74",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 0 时仅可到原点。随 m 增大，可达关系单调。允许自环或回到已访问的顶点都保留该上界解释。",
+      "clause": "directed-reachability",
+      "conclusion": "对 m 归纳可证该关系等价于存在一条长度 ≤ m 的有向路径。反向归纳将长度恰为 m+1 的路径拆出末边，其余情况已有至多 m 步的路径。因此对合法端点，这个关系等价于 d_b(x,y) ≤ m。",
+      "definitions": "零步关系为 y = x。将上界从 m 增到 m+1 时，可沿用至多 m 步的路径，或在这样的路径尾部接一条同向边。",
+      "dependencies": "自然数归纳、单步关系、四循环生成 S_N 的事实及四循环的阶为四。",
+      "hypotheses": "从合法顶点出发时，每一步都保长及保零数，因此路径归纳保证所有中间词合法。",
+      "nonvacuity": "连续四循环在两种旋向下都能产生所有位置置换。因为逆边可用同窗三步替代，轨道中每对顶点间都有有向路径。",
+      "quantifiers": "给定方向、自然数步数上界 m 和两个词。后继分支量化可作为最后一步起点的中间词 z。",
+      "scope_and_credit": "README 第 13 行首句与 Target 第 15 至 18 行逐字命中。第 122 页给有向最短路定义和右陪集有向边。 https://arxiv.org/pdf/2603.22195v1#page=55 https://arxiv.org/pdf/2603.22195v1#page=122",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "距离零包含 x = y。单顶点图的最大值为零。有向距离可以依赖有序端点的次序。",
+      "clause": "ordered-pair-diameter",
+      "conclusion": "IsLeast 集合 F 等价于 F 属于界集且 F ≤ 每个其他上界。对这个集合恰等价于 F = D。反转所有边会交换 d(x,y) 与 d(y,x)，对所有有序对取的最大值相同。",
+      "definitions": "d_b(x,y) 是有向最短路长。有限强连通图上，对整张图取最大值 D 后，界集恰为所有 m ≥ D 的自然数。",
+      "dependencies": "使用 chervovFourVertex、chervovFourReach、Set 与 IsLeast，并以有限图全对最短距离解释最小统一界。",
+      "hypotheses": "顶点集有限且非空，并在所选旋向下强连通。由此所有成对最短距离存在，最大值可取到。",
+      "nonvacuity": "L = 2、N = 7 时，从中心到见证词的同向距离为 5，所以两种旋向的全对直径都超过印刷值 4。",
+      "quantifiers": "固定 L、N 和方向时，对所有 x、y 分别要求顶点条件并检验可达性。m 属于该步数界集当且仅当每一有序对都能在 m 步以内连通。",
+      "scope_and_credit": "README 第 15 行与 Target 第 20 至 22 行逐字命中，第 38 行取该界集的最小元。论文第 122 页定义 2 给出直径，第 74 页猜想 15 使用 diameters 一词。 https://arxiv.org/pdf/2603.22195v1#page=74 https://arxiv.org/pdf/2603.22195v1#page=122",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中心到自身为零。左、右两图互为反向图，中心的向外距离随旋向可能改变。论文第 123 页说明 Schreier 图的基点相关现象。",
+      "clause": "center-eccentricity",
+      "conclusion": "该集合以 E 为最小元，所以 IsLeast 断言的正是 E 等于印刷式。每个中心距离也是一个有序对距离，因此 E ≤ D。",
+      "definitions": "向外偏心距是从中心出发的最短有向距离的最大值 E，所定义界集恰为所有 m ≥ E。",
+      "dependencies": "使用 chervovFourCenter、chervovFourVertex、chervovFourReach、Set 与 IsLeast。",
+      "hypotheses": "中心合法，图有限且强连通，使得最大值存在。起点的方向性通过 chervovFourReach 的参数次序保存。",
+      "nonvacuity": "固定反例点从中心到同一个合法目标均需 5 步，因而两种旋向的中心偏心距都至少为 5。",
+      "quantifiers": "在方向及参数固定后，起点是唯一指定的中心词，目标 y 遍历全部顶点。",
+      "scope_and_credit": "README 第 16 行与 Target 第 24 至 26 行逐字命中，第 40 行取该界集的最小元。中心来自第 74 页，向外偏心距来自第 123 页定义 4。将此读法纳入析取是冻结题的明确化。 https://arxiv.org/pdf/2603.22195v1#page=74 https://arxiv.org/pdf/2603.22195v1#page=123",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t = 2 给 L+2，t = 3、4 给 2L，t = 5 给 2L+1，t = 6 给 3L。全一词的边界 L = 0、N = 6 时公式为 1，而该图的最大距离为 0。",
+      "clause": "period-three-formula",
+      "conclusion": "Lean 合并的是第 74 页四循环条款的五行。后段余数零与一共用基项，余数二加一，保留印刷的下取整。",
+      "definitions": "当 t = 0、1、2 时，L + t 依次给 L、L+1、L+2。当 t ≥ 3 时，自然数 (t−3)/3 恰是下取整，t % 3 = 2 时且仅此时指示项为一。",
+      "dependencies": "自然数减法、整除、取余与布尔条件分支。",
+      "hypotheses": "参数条件保证 t 的减法在整数意义下非负。进入后段时 t ≥ 3，因此 t−3 也没有截断。",
+      "nonvacuity": "L = 2、N = 7 时 t = 4，下取整为 0，余数为 1，故公式值为 4。",
+      "quantifiers": "同一个函数对每组合法 L、N 定值，两个距离分支和两种方向都使用这一函数。",
+      "scope_and_credit": "README 第 19 至 27 行与 Target 第 29 至 32 行逐字命中。公式归于 Chervov 等第 74 页猜想 15 的四循环条款。 https://arxiv.org/pdf/2603.22195v1#page=74",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单顶点时两个指标一致。一般图上中心偏心距小于等于全对直径，两个等式命题不能仅凭这一不等式相互推出。排除共同的中心起点见证即可同时排除两种指标的候选上界。",
+      "clause": "fixed-direction-and-statistic",
+      "conclusion": "Lean 与冻结 README 的存在量词、析取及全称量词完全对应。全对直径是论文术语的字面读法。冻结题把中心偏心距作为另一个固定选择，使命题对给定旋向相对字面直径读法有所放宽。",
+      "definitions": "Bool 决定每个窗口的统一旋向。外层析取选取界集的种类，IsLeast 选取此界集的最小元，并要求它等于印刷值。",
+      "dependencies": "使用同一 Bool、两项全称命题的析取、最小上界刻画，并用单个合法参数点及相同端点复核两种方向。",
+      "hypotheses": "第 122 页给对称词度量的默认约定。第 74 页猜想 15 明分不逆闭情形，猜想 16 紧接着采用逆闭情形，冻结题据此沿固定方向计算有向路径。",
+      "nonvacuity": "取 L = 2、N = 7，中心为 0011111，见证词为 1111010。从中心的第 0 层开始，对上一层的词逐一做起点 0、1、2、3 的同向旋转，并删除已到达的词。复核第 0 至 4 层的左旋基数为 1、2、4、7、6，右旋为 1、2、3、4、5。两边的五层均无见证词。左旋起点序列 0、0、3、0、1 与右旋序列 0、0、3、2、3 都在第 5 步到达见证词。故公式值 4 在两方向下都不属于任一界集，四种固定选择均被排除。",
+      "quantifiers": "存在一个 Bool，使全参数直径命题成立或全参数中心命题成立。因 j 有两个取值，这等价于存在一对固定的 (b,j) 后再量化 L、N。每组参数单独选 j 或 b 会得到不同的陈述。",
+      "scope_and_credit": "README 第 29 至 34 行与 Target 第 35 至 40 行逐字命中。固定选择由冻稿明示，公式与 Schreier 图归于论文作者。固定 Trureturing 档案记录同一参数点的数学反例。 https://arxiv.org/pdf/2603.22195v1#page=74 https://arxiv.org/pdf/2603.22195v1#page=122 https://arxiv.org/pdf/2603.22195v1#page=123 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/Problems/chervov-2026-cayleypy4-conjecture-fifteen-refutation.md#evidence",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0bc274c199624ea6dbd04772e83371cea7571a44d0e7205f2b26fe2523f74644",
+  "repository": "lean4human/L4H-20261214-184715-8C34-ChervovCayleyPy4Conjecture15DirectedFourCycles",
+  "reviewer_operation": "site-review-14jW0tgTC8NuzoerZsY4Oys-NTqPV0CfBWfTk-CvysA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "管理审查坐标、管理回执正文和本批冻结摘要给出修订 1、提交 19fa8751e5f9e91c3c45faca2a8d9f9703c73014 与同一 Target 摘要，状态为 awaiting_review。登记的永久题号、管理对象及修订亦与本批冻结摘要一致。冻结 README 的标题、陈述、来源与假设同登记及发布请求逐字一致。中文题名、陈述、来源及假设和发布请求一致，登记另附学科元数据。冻结 Target、实施件 Target 及登记和发布请求中解码后的 Lean 文本逐字节一致，包括末尾换行。目标 SHA-256 为 b0e6505ccebde8c09a092dc5ad040fadf0ee0119154321ad246d9e3f2c807f40。随附渲染记录中四个中英题面及假设字段共记录 48 个公式，警告数组均为空。\n\n固定原始 PDF 的 SHA-256 为 3dd686df0fde2af02dbb7936ba2d525a9b7f41edbd21243b4884c859484b76db，与 identity.json 一致。第 74 页第 8.8 节先给词模型、中心与连续循环生成集，猜想 15 标为 “Not inverse closed case”，其四循环正文以 “For k = 4 with period 3 (again t = n − (l + 1))” 起始。冻结公式保留 t = 0、1、2 的三项及 t ≥ 3 的两个余数组别。第 23、55 页给 n > k 和 i = 0,…,n−k，取 k = 4 即是冻结的词长限制及非环绕窗口。第 122 页陈述对称度量的默认规则，并给出有向边定义以及全对直径，第 123 页单列偏心距。冻结题沿第 74 页两条猜想区分逆闭性的语境采用有向度量，并把中心偏心距作为可选读法。外置的旋向和统计量是登记公开说明的明确化。 https://arxiv.org/pdf/2603.22195v1#page=23 https://arxiv.org/pdf/2603.22195v1#page=55 https://arxiv.org/pdf/2603.22195v1#page=74 https://arxiv.org/pdf/2603.22195v1#page=122 https://arxiv.org/pdf/2603.22195v1#page=123\n\n四循环条款没有像相邻条款那样另印 L 下界。冻结参数从 t ≥ 0 得 L + 1 ≤ N，在自然数中以 S₀ 为平凡群容纳 L = 0，也保留 L = 1。若只允许正索引对称群，L = 0 是边界扩展。原复核报告曾将 L ≥ 2 选作拟录入子域，冻结题保留更广的域。第 23 页另一猜想的平衡约束不移入本条。反例 (2,7) 位于原报告子域及冻结域，也独立于是否纳入 L = 0。 https://arxiv.org/pdf/2603.22195v1#page=23 https://arxiv.org/pdf/2603.22195v1#page=74\n\nPDF 首页列 44 名作者。逐名核对大小写和姓名缩写间距后，顺序及内容与 targetRegistration.authors 和首条引用的 origin.proposers 一致。README 的 A. Chervov et al. 对应同一作者表。登记的四条引文依次定位猜想、生成元、距离定义和项目数学证据。Trureturing 档案的 Git blob 1002dc883e3baa6dfd98f824965958b107e988c6 与固定来源坐标一致，其证据段记载 (2,7) 的四循环反例。原复核报告与实施件对这个点给出逐层复核，本次再核对见证词和两条五步路径。档案的固定 result 及 C9C6 证明记录归于猜想 15 的五循环条款。C9C8 登记猜想 16 的逆闭生成集与另一公式。当前所供四循环材料提供数学反例及冻结目标，形式化证明回执只见于另题 C9C6。 https://arxiv.org/pdf/2603.22195v1#page=1 https://arxiv.org/pdf/2603.22195v1#page=74 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/Problems/chervov-2026-cayleypy4-conjecture-fifteen-refutation.md#evidence https://github.com/the-omega-institute/trureturing/blob/e06a13acafb2078b0f9de23b9d7aeb845b287ea0/D5/S3/Combinatorics/ShrunkenGrassmannianConjectureFifteenRefutation.lean#L77 https://lean4human.org/api/v1/problems/L4H-20261208-025331-C9C8-CayleyPy4Conjecture16\n\n格式沿用指定 Ateş 证据样例，并对照实际接纳的 Daugherty 猜想 6.2 审查请求及其 response.json、after.json、disclosure.json。回执 HTTP 200，后续状态 submitted，披露结果 accepted。该请求移除 agentDisclosure 后，按键排序且去除多余空白的 UTF-8 JSON SHA-256 为 315e6207c6f9007c65900b42a7ed421fe0b8058528718f75389f63854738e383，与回执 requestDigest 一致。本件使用相同字段结构、双语三字段纯文字 reading、逐字证据对及 supported 和 matches 审计取值。评审结论针对冻结陈述与来源的对应，数学反例针对公式的真假。",
+  "source_digest": "a9f5a9c401030ef2c9dca1ef94cfe86e56e5d1e91263d9557b78d446a799ab1c",
+  "target_id": "proposition"
+}
